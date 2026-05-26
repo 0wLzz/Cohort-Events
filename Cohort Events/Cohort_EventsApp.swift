@@ -6,12 +6,18 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct Cohort_EventsApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainView()
         }
+        .modelContainer(for: Event.self, inMemory: false, isAutosaveEnabled: true)
     }
+}
+
+#Preview {
+    MainView()
 }
